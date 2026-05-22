@@ -4,19 +4,16 @@
 
 项目名称必须使用：
 
-```text
 FuHaiTangFuturesSystem
 ```
 
 核心策略名称必须使用：
 
-```text
 FuHaiTangCoreStrategy
 ```
 
 核心评分模型名称必须使用：
 
-```text
 FuHaiTangCoreScore
 ```
 
@@ -30,7 +27,6 @@ FuHaiTangCoreScore
 
 系统最终目标：
 
-```text
 根据傅海棠核心理论，
 从中国商品期货市场中筛选出真正符合“供需矛盾 + 库存验证 + 成本价值 + 资金推动”的做多机会，
 通过因子评分、回测验证、风险压力测试和实盘数据跟踪，
@@ -41,7 +37,6 @@ FuHaiTangCoreScore
 
 本系统核心是：
 
-```text
 供求关系决定方向
 库存验证供需矛盾
 成本判断价格高低
@@ -61,7 +56,6 @@ FuHaiTangCoreScore
 
 必须删除或禁止开发以下内容：
 
-```text
 做空信号
 做空回测
 做空仓位
@@ -74,7 +68,6 @@ short_position
 
 系统只研究：
 
-```text
 低估做多
 产业亏损做多
 库存去化做多
@@ -89,7 +82,6 @@ short_position
 
 以下三类永久不做：
 
-```text
 股指期货
 国债期货
 贵金属期货
@@ -97,7 +89,6 @@ short_position
 
 要求：
 
-```text
 不拉数据
 不回测
 不进入品种池
@@ -108,7 +99,6 @@ short_position
 
 对应排除品种包括但不限于：
 
-```text
 股指期货：
 IF、IH、IC、IM
 
@@ -127,7 +117,6 @@ AU、AG
 
 正确规则：
 
-```text
 冷门小品种默认不做；
 但如果它完全符合傅海棠核心理论体系，
 并且通过流动性、数据完整性、连续跌停安全垫测试，
@@ -136,7 +125,6 @@ AU、AG
 
 冷门小品种进入研究池必须同时满足：
 
-```text
 1. 有明确供需矛盾
 2. 有可靠库存数据
 3. 有成本/利润数据
@@ -155,7 +143,6 @@ AU、AG
 
 傅海棠核心理论可以转化为以下四大主轴：
 
-```text
 价格涨跌看供需
 供需矛盾看库存
 衡量高低看成本
@@ -164,7 +151,6 @@ AU、AG
 
 再加三个辅助验证：
 
-```text
 现货验证真实情况
 生产者亏损压力
 趋势确认入场时机
@@ -176,13 +162,11 @@ AU、AG
 
 系统必须建立一个核心评分模型：
 
-```text
 FuHaiTangCoreScore
 ```
 
 评分范围：
 
-```text
 0 ~ 100
 ```
 
@@ -190,7 +174,6 @@ FuHaiTangCoreScore
 
 建议权重：
 
-```text
 供需因子 SupplyDemandFactor：30%
 库存因子 InventoryFactor：25%
 成本价值因子 CostValueFactor：20%
@@ -201,7 +184,6 @@ FuHaiTangCoreScore
 
 最终公式：
 
-```text
 FuHaiTangCoreScore =
 SupplyDemandFactor * 0.30
 + InventoryFactor * 0.25
@@ -213,7 +195,6 @@ SupplyDemandFactor * 0.30
 
 评分解释：
 
-```text
 0 - 50：不符合傅海棠做多逻辑，不交易
 50 - 65：初步观察，不开仓
 65 - 75：进入观察池
@@ -229,19 +210,16 @@ SupplyDemandFactor * 0.30
 
 对应傅海棠核心观点：
 
-```text
 价格涨跌看供需
 ```
 
 作用：
 
-```text
 判断商品未来是否具备上涨的根本原因。
 ```
 
 关注数据：
 
-```text
 产量
 开工率
 进口量
@@ -256,7 +234,6 @@ SupplyDemandFactor * 0.30
 
 做多加分条件：
 
-```text
 供应下降
 需求上升
 进口下降
@@ -291,19 +268,16 @@ def calc_supply_demand_factor(data):
 
 对应傅海棠核心观点：
 
-```text
 供需矛盾看库存
 ```
 
 作用：
 
-```text
 用库存验证供需矛盾是否真实。
 ```
 
 关注数据：
 
-```text
 库存绝对值
 库存历史分位
 库存环比变化
@@ -315,7 +289,6 @@ def calc_supply_demand_factor(data):
 
 做多加分条件：
 
-```text
 库存低位
 库存停止累积
 库存开始下降
@@ -350,19 +323,16 @@ def calc_inventory_factor(data):
 
 对应傅海棠核心观点：
 
-```text
 衡量高低看成本
 ```
 
 作用：
 
-```text
 判断价格是否具备安全边际。
 ```
 
 关注数据：
 
-```text
 生产成本
 现金成本
 完全成本
@@ -376,7 +346,6 @@ def calc_inventory_factor(data):
 
 做多加分条件：
 
-```text
 价格低于成本
 行业亏损
 盘面利润极低
@@ -404,19 +373,16 @@ def calc_cost_value_factor(data):
 
 对应傅海棠核心逻辑：
 
-```text
 价格长期低于成本，产业亏损严重，生产者受不了，供应最终会收缩。
 ```
 
 作用：
 
-```text
 判断产业是否已经进入生产者亏损、减产、供给收缩阶段。
 ```
 
 关注数据：
 
-```text
 行业利润率
 亏损企业比例
 亏损持续周数
@@ -428,7 +394,6 @@ def calc_cost_value_factor(data):
 
 做多加分条件：
 
-```text
 行业亏损严重
 亏损持续时间长
 开工率下降
@@ -461,19 +426,16 @@ def calc_producer_pain_factor(data):
 
 对应傅海棠逻辑：
 
-```text
 做期货实际是做现货。
 ```
 
 作用：
 
-```text
 判断现货市场是否支持期货上涨。
 ```
 
 关注数据：
 
-```text
 现货价格
 基差
 现货成交
@@ -485,7 +447,6 @@ def calc_producer_pain_factor(data):
 
 做多加分条件：
 
-```text
 现货止跌
 现货上涨
 期货贴水
@@ -519,19 +480,16 @@ def calc_spot_confirm_factor(data):
 
 对应傅海棠核心观点：
 
-```text
 涨跌幅度看资金
 ```
 
 作用：
 
-```text
 判断资金是否开始推动行情。
 ```
 
 关注数据：
 
-```text
 成交量
 成交额
 持仓量
@@ -543,7 +501,6 @@ def calc_spot_confirm_factor(data):
 
 做多加分条件：
 
-```text
 价格上涨
 成交放大
 持仓增加
@@ -580,20 +537,17 @@ def calc_capital_factor(data):
 
 注意：
 
-```text
 趋势因子不是核心决策因子。
 趋势只能用于入场确认，不能单独开仓。
 ```
 
 作用：
 
-```text
 当傅海棠核心评分已经满足后，用趋势确认入场点。
 ```
 
 关注数据：
 
-```text
 20日均线
 60日均线
 ATR突破
@@ -631,7 +585,6 @@ def calc_trend_confirm_factor(data):
 
 开仓必须同时满足：
 
-```text
 1. 当前品种属于傅海棠理论适用品种池
 2. 不是股指、国债、贵金属
 3. 如果是冷门小品种，必须通过额外准入测试
@@ -680,7 +633,6 @@ def should_open_long(symbol, data, account):
 
 允许加仓条件：
 
-```text
 1. 当前持仓已经盈利
 2. FuHaiTangCoreScore 没有下降
 3. 库存继续改善
@@ -716,7 +668,6 @@ def should_add_position(symbol, position, data, account):
 
 必须同时支持：
 
-```text
 基本面平仓
 趋势平仓
 风控平仓
@@ -727,7 +678,6 @@ def should_add_position(symbol, position, data, account):
 
 满足任意条件就减仓或平仓：
 
-```text
 FuHaiTangCoreScore < 60
 库存重新累积
 供需改善失败
@@ -757,7 +707,6 @@ def should_exit_by_fundamental(symbol, position, data):
 
 趋势只辅助，不作为唯一依据。
 
-```text
 跌破20日均线：减仓观察
 跌破60日均线：平仓
 ATR破位：平仓
@@ -766,7 +715,6 @@ ATR破位：平仓
 
 ### 9.3 风控平仓
 
-```text
 单笔亏损达到设定阈值
 单日亏损达到设定阈值
 单月回撤达到设定阈值
@@ -784,7 +732,6 @@ ATR破位：平仓
 
 本系统必须建立：
 
-```text
 连续跌停压力测试
 保证金提高压力测试
 流动性压力测试
@@ -801,7 +748,6 @@ ATR破位：平仓
 
 核心原则：
 
-```text
 任何一个品种开仓前，必须假设：
 开仓后立刻出现历史最大连续跌停 + 1 次，
 中间完全无法平仓，
@@ -810,13 +756,11 @@ ATR破位：平仓
 
 计算逻辑：
 
-```text
 最坏跌幅 = 1 - (1 - 第1次跌停幅度) × (1 - 第2次跌停幅度) × ...
 ```
 
 再乘以安全系数：
 
-```text
 修正后最坏跌幅 = 历史最大连续跌停复合跌幅 × 1.5
 ```
 
@@ -851,7 +795,6 @@ def calc_max_notional_by_limit_down(
 
 必须满足：
 
-```text
 账户权益 - 极端亏损 >= 提高后的保证金要求 + 备用现金
 ```
 
@@ -908,7 +851,6 @@ excluded_categories:
 
 这些品种：
 
-```text
 不拉数据
 不回测
 不评分
@@ -973,7 +915,6 @@ def can_enter_observation_pool(symbol):
 
 项目必须拆成以下数据模块。
 
-```text
 data/
   futures_price.py
   spot_price.py
@@ -991,7 +932,6 @@ data/
 
 负责：
 
-```text
 拉取商品期货行情
 主力合约连续数据
 日线数据
@@ -1004,7 +944,6 @@ data/
 
 不允许拉取：
 
-```text
 股指
 国债
 贵金属
@@ -1014,7 +953,6 @@ data/
 
 负责：
 
-```text
 现货价格
 现货涨跌幅
 期现价差
@@ -1025,7 +963,6 @@ data/
 
 负责：
 
-```text
 库存绝对值
 库存环比
 库存同比
@@ -1038,7 +975,6 @@ data/
 
 负责：
 
-```text
 产量
 开工率
 进口
@@ -1052,7 +988,6 @@ data/
 
 负责：
 
-```text
 表观需求
 下游开工
 出口
@@ -1064,7 +999,6 @@ data/
 
 负责：
 
-```text
 生产成本
 现金成本
 完全成本
@@ -1079,7 +1013,6 @@ data/
 
 负责：
 
-```text
 成交量
 成交额
 持仓量
@@ -1098,7 +1031,6 @@ data/
 
 不允许回测：
 
-```text
 股指
 国债
 贵金属
@@ -1108,7 +1040,6 @@ data/
 
 回测逻辑：
 
-```text
 当 FuHaiTangCoreScore >= 80 且趋势确认通过时开多
 当 FuHaiTangCoreScore < 60 或基本面破坏时平仓
 每次开仓前必须计算最大安全仓位
@@ -1117,7 +1048,6 @@ data/
 
 回测输出：
 
-```text
 总收益
 年化收益
 最大回撤
@@ -1138,13 +1068,11 @@ data/
 
 系统每天运行后必须输出：
 
-```text
 FuHaiTang Daily Report
 ```
 
 报告字段：
 
-```text
 日期
 品种
 板块
@@ -1167,7 +1095,6 @@ FuHaiTangCoreScore
 
 示例：
 
-```text
 品种：纯碱
 方向：只做多
 SupplyDemandFactor：82
@@ -1189,7 +1116,6 @@ FuHaiTangCoreScore：79.6
 
 Codex 创建项目时按以下结构搭建：
 
-```text
 FuHaiTangFuturesSystem/
 │
 ├── README.md
@@ -1269,7 +1195,6 @@ FuHaiTangFuturesSystem/
 
 必须完成：
 
-```text
 1. 项目框架
 2. 品种池过滤
 3. 排除股指、国债、贵金属
@@ -1290,7 +1215,6 @@ FuHaiTangFuturesSystem/
 
 完成：
 
-```text
 1. 商品期货行情数据
 2. 主力合约连续数据
 3. 成交量、持仓量、涨跌停价
@@ -1320,13 +1244,11 @@ save_processed_data()
 
 回测必须只测：
 
-```text
 FuHaiTangCoreScore >= 80 的做多机会
 ```
 
 不测：
 
-```text
 做空
 股指
 国债
@@ -1342,7 +1264,6 @@ FuHaiTangCoreScore >= 80 的做多机会
 
 每天输出：
 
-```text
 今日哪些商品符合傅海棠核心理论
 哪些商品进入观察池
 哪些商品接近开仓条件
@@ -1357,7 +1278,6 @@ FuHaiTangCoreScore >= 80 的做多机会
 
 最终系统要回答这些问题：
 
-```text
 1. 当前商品期货市场里，哪些品种最符合傅海棠核心做多逻辑？
 2. 哪些品种有真实供需矛盾？
 3. 哪些品种库存已经验证供需改善？
@@ -1376,7 +1296,6 @@ FuHaiTangCoreScore >= 80 的做多机会
 
 整个项目必须严格遵守：
 
-```text
 傅海棠理论优先
 供需优先
 库存验证
@@ -1394,7 +1313,6 @@ FuHaiTangCoreScore >= 80 的做多机会
 
 最终一句话定义：
 
-```text
 FuHaiTangFuturesSystem 是一套严格按照傅海棠期货核心理论构建的商品期货做多研究系统，
 它通过供需、库存、成本、产业亏损、现货、资金和趋势确认来筛选确定性做多机会，
 并通过连续跌停压力测试和保证金压力测试控制极端风险。
